@@ -1736,3 +1736,15 @@ kbd, .search-kbd {
 .guia-item-text .guia-perto-selo { margin: 0.25rem 0 0; align-self: flex-start; }
 .guia-dialog-sub.is-perto { color: #047857; }
 .guia-perto-aviso { font-size: 0.82rem; color: var(--una-text-muted); margin-bottom: 0.5rem; }
+
+/* Foto que não carregou: aviso limpo, sem texto alternativo sobreposto */
+.foto-falhou {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 140px;
+  padding: 1rem; border: 2px dashed var(--una-border); border-radius: 12px 12px 0 0;
+  background: var(--una-gray-bg); color: var(--una-text-muted);
+  font: inherit; font-size: 0.85rem; text-align: center; cursor: pointer;
+}
+.foto-falhou:hover { border-color: var(--primary-purple); color: var(--primary-purple-dark); }
+.foto-falhou:focus-visible { outline: 2px solid var(--primary-purple); outline-offset: 2px; }
+/* enquanto carrega, a foto reserva espaço (sem "pular" o layout) */
+.guia-rota img:not([src]), .guia-rota img[src=""] { min-height: 160px; }

@@ -58,6 +58,39 @@
 
   /* ---------------- Visualizador de fotos (ampliar) ---------------- */
   const viewer = document.getElementById('fotoDialog');
+
+  // Troque ao atualizar fotos: força o navegador a buscar a versão nova (e não um erro antigo guardado)
+  const FOTOS_VERSAO = '2026-12-01';
+  const comVersao = src => src + (src.includes('?') ? '&' : '?') + 'v=' + FOTOS_VERSAO;
+
+  /**
+   * Carrega a foto com segurança: se falhar, tenta de novo uma vez sem cache;
+   * se falhar de novo, chama aoFalhar (que mostra um aviso limpo no lugar).
+   */
+  function carregarFoto(img, src, aoFalhar) {
+    let tentativas = 0;
+    img.onerror = () => {
+      tentativas++;
+      if (tentativas === 1) img.src = comVersao(src) + '&r=' + Date.now();
+      else if (aoFalhar) aoFalhar();
+    };
+    img.src = comVersao(src);
+  }
+
+  function fotoComFalha(btn, src) {
+    const aviso = document.createElement('button');
+    aviso.type = 'button';
+    aviso.className = 'foto-falhou';
+    aviso.textContent = '📷 Não foi possível carregar a foto – toque para tentar de novo';
+    aviso.addEventListener('click', () => {
+      const img = document.createElement('img');
+      img.alt = btn.querySelector('img')?.alt || '';
+      btn.querySelector('img')?.replaceWith(img);
+      aviso.replaceWith(btn);
+      carregarFoto(img, src, () => btn.replaceWith(aviso));
+    });
+    btn.replaceWith(aviso);
+  }
   let fotos = [];
   let atual = 0;
 
@@ -85,8 +118,8 @@
     atual = (index + fotos.length) % fotos.length;
     const f = fotos[atual];
     const img = viewer.querySelector('.foto-viewer-img');
-    img.src = f.src;
     img.alt = f.legenda;
+    carregarFoto(img, f.src);
     viewer.querySelector('.foto-viewer-stage').classList.remove('is-zoomed');
     viewer.querySelector('.foto-viewer-caption').textContent = f.legenda;
     viewer.querySelector('.foto-viewer-count').textContent = fotos.length > 1 ? `${atual + 1} de ${fotos.length}` : '';
@@ -197,11 +230,10 @@
     const rotas = item.rotas || (item.rota ? [{ nome: 'Como chegar', passos: item.rota }] : []);
     if (item.foto && !rotas.length) {   // com rota, a foto final já aparece no último passo
       const img = document.createElement('img');
-      img.src = item.foto;
       img.alt = `Foto: ${item.titulo}`;
-      img.loading = 'lazy';
-      img.onerror = () => { foto.classList.add('is-empty'); foto.textContent = '📷 Foto não encontrada'; };
-      foto.appendChild(zoomButton(img, [{ src: item.foto, legenda: item.titulo }], 0));
+      const btn = zoomButton(img, [{ src: item.foto, legenda: item.titulo }], 0);
+      foto.appendChild(btn);
+      carregarFoto(img, item.foto, () => fotoComFalha(btn, item.foto));
     } else if (tab === 'localizacao') {
       foto.classList.add('is-empty');
       foto.textContent = '📷 Foto em breve';
@@ -285,15 +317,15 @@
       passos.forEach((passo, i) => {
         const li = document.createElement('li');
         const img = document.createElement('img');
-        img.src = passo.foto;
         img.alt = `Passo ${i + 1}: ${passo.texto}`;
-        img.loading = 'lazy';
         const p = document.createElement('p');
         const n = document.createElement('span');
         n.className = 'guia-rota-num';
         n.textContent = i + 1;
         p.append(n, passo.texto);
-        li.append(zoomButton(img, lista, i), p);
+        const btn = zoomButton(img, lista, i);
+        li.append(btn, p);
+        carregarFoto(img, passo.foto, () => fotoComFalha(btn, passo.foto));
         ol.appendChild(li);
       });
       rotasBox.append(h, ol);
@@ -525,9 +557,10 @@
             let thumb;
             if (fotoThumb) {
               thumb = document.createElement('img');
-              thumb.src = fotoThumb;
               thumb.alt = '';
               thumb.loading = 'lazy';
+              const t = thumb;
+              carregarFoto(t, fotoThumb, () => { t.removeAttribute('src'); t.classList.add('is-empty'); });
             } else {
               thumb = document.createElement('span');
               thumb.classList.add('is-empty');
