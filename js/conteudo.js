@@ -140,8 +140,6 @@ window.WIKI_CONTEUDO = {
     {
       id: 'aulas-praticas', nome: 'Aulas práticas / Laboratórios', icone: '🧪',
       itens: [
-        { id: 'lab-informatica', titulo: 'Laboratório de informática e redes', resumo: 'Computadores para as aulas de tecnologia e de redes.', buscas: ['computador', 'ti', 'programacao', 'ciencia da computacao', 'sistemas', 'redes', 'cisco', 'infraestrutura', 'usar um computador da faculdade'] },
-        { id: 'lab-saude', titulo: 'Área da saúde', resumo: 'Espaço de aulas práticas dos cursos da saúde.', buscas: ['saude', 'enfermagem', 'biomedicina', 'farmacia', 'anatomia', 'nutricao', 'fisioterapia', 'laboratorio de saude'] },
         { id: 'lab-501', titulo: 'Laboratório de Corpo e Movimento (501)', resumo: 'Aulas práticas de movimento. Use jaleco, calça comprida e sapato fechado.',
           onde: '5º andar • início do corredor', foto: F5 + '5andar-sala-501.jpg',
           rota: [...IR_5_ANDAR, { foto: F5 + '5andar-sala-501.jpg', texto: 'Chegou! A sala 501 é a porta de vidro com a placa verde.' }],
@@ -149,8 +147,7 @@ window.WIKI_CONTEUDO = {
         { id: 'lab-504', titulo: 'Laboratório de Práticas Estéticas (504)', resumo: 'Aulas práticas de estética. Use jaleco, calça comprida e sapato fechado.',
           onde: '5º andar • corredor, depois da sala 501', foto: F5 + '5andar-sala-504.jpg',
           rota: [...IR_5_ANDAR, { foto: F5 + '5andar-sala-501.jpg', texto: 'Passe pela sala 501.' }, { foto: F5 + '5andar-sala-504.jpg', texto: 'Chegou! A sala 504 é esta porta de madeira com a placa verde.' }],
-          buscas: ['sala 504', 'estetica', 'praticas esteticas', 'estetica e cosmetica', 'laboratorio de estetica'] },
-        { id: 'lab-engenharia', titulo: 'Laboratório de engenharia elétrica e mecânica', resumo: 'Um laboratório só, usado pelas engenharias elétrica e mecânica.', buscas: ['engenharia', 'eletrica', 'mecanica', 'circuito', 'motor', 'laboratorio de engenharia'] }
+          buscas: ['sala 504', 'estetica', 'praticas esteticas', 'estetica e cosmetica', 'laboratorio de estetica'] }
       ]
     },
     {
