@@ -625,7 +625,7 @@
 
   document.querySelectorAll('.guia[data-guia]').forEach(renderGuia);
 
-  /* ---------------- Busca geral (barra lateral) ---------------- */
+  /* ---------------- Busca geral (barra lateral e página Início) ---------------- */
   const globalInput = document.getElementById('inputSemanticSearch');
   const globalList = document.getElementById('globalSearchResults');
   if (!globalInput || !globalList) return;
@@ -637,13 +637,20 @@
     const el = document.activeElement;
     if (el && (el.isContentEditable || /^(input|textarea|select)$/i.test(el.tagName))) return;
     if (document.querySelector('dialog[open]')) return;
-    const aba = document.querySelector('.tab-content-panel.active .guia-search input');
+    const aba = document.querySelector('.tab-content-panel.active .guia-search input, .tab-content-panel.active .home-search-input');
     const alvo = aba || (globalInput.offsetParent ? globalInput : null);
     if (!alvo) return;
     e.preventDefault();
     alvo.focus();
   });
 
+  // A mesma busca geral funciona em mais de uma barra (lateral e a grande do Início)
+  setupGlobalSearch(globalInput, globalList, 'gsr');
+  const homeInput = document.getElementById('homeSearchInput');
+  const homeList = document.getElementById('homeSearchResults');
+  if (homeInput && homeList) setupGlobalSearch(homeInput, homeList, 'hsr');
+
+  function setupGlobalSearch(globalInput, globalList, idPrefix) {
   let results = [];
   let active = -1;
   let globalLocal = null;
@@ -679,7 +686,7 @@
     }
     results.forEach((entry, i) => {
       const li = document.createElement('li');
-      li.id = `gsr-${i}`;
+      li.id = `${idPrefix}-${i}`;
       li.setAttribute('role', 'option');
       li.className = 'global-result' + (i === active ? ' is-active' : '');
       li.setAttribute('aria-selected', i === active);
@@ -694,7 +701,7 @@
     });
     globalList.hidden = false;
     globalInput.setAttribute('aria-expanded', 'true');
-    globalInput.setAttribute('aria-activedescendant', active >= 0 ? `gsr-${active}` : '');
+    globalInput.setAttribute('aria-activedescendant', active >= 0 ? `${idPrefix}-${active}` : '');
   }
 
   globalInput.addEventListener('input', () => { active = -1; drawGlobal(); });
@@ -718,4 +725,5 @@
       closeGlobal();
     }
   });
+  }
 })();

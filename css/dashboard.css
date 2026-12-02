@@ -356,6 +356,114 @@ body {
 .global-result:hover, .global-result.is-active { background: var(--primary-purple-light); }
 .global-empty { padding: 0.6rem; font-size: 0.78rem; color: var(--una-text-muted); }
 
+/* ==========================================================================
+   PÁGINA INÍCIO (boas-vindas + busca grande centralizada)
+   ========================================================================== */
+#content-inicio.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 160px);
+}
+/* Fundo decorativo: ícones de linha bem suaves (livros, interrogação, lâmpada...) */
+#content-inicio {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-lg);
+  border: 1px solid #F1ECFE;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF9FF 100%);
+}
+#content-inicio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: url('../assets/fundo-inicio.svg') center / 420px auto repeat;
+  opacity: 0.11;
+  /* Os ícones somem perto do centro para não disputar com a saudação e a busca */
+  -webkit-mask-image: radial-gradient(ellipse 55% 50% at 50% 50%, transparent 35%, #000 100%);
+          mask-image: radial-gradient(ellipse 55% 50% at 50% 50%, transparent 35%, #000 100%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  #content-inicio::before { opacity: 0.06; }
+}
+.home-hero {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  text-align: center;
+}
+.home-hero-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+.home-welcome {
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  color: var(--una-text);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.home-welcome span { color: var(--primary-purple); }
+.home-subtitle {
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+  color: var(--una-text-muted);
+}
+.home-search { position: relative; text-align: left; }
+.home-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.home-search-icon {
+  position: absolute;
+  left: 1.25rem;
+  width: 22px;
+  height: 22px;
+  color: var(--primary-purple);
+  pointer-events: none;
+}
+.home-search-input {
+  width: 100%;
+  padding: 1.05rem 3.5rem 1.05rem 3.4rem;
+  font-size: 1.05rem;
+  border: 2px solid #DDD6FE;
+  background-color: #FAF5FF;
+  border-radius: 999px;
+  color: var(--una-text);
+  outline: none;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.08);
+  transition: var(--transition);
+}
+.home-search-input:focus {
+  border-color: var(--primary-purple);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15), 0 8px 24px rgba(124, 58, 237, 0.12);
+}
+.home-search-kbd { right: 1.25rem !important; }
+.home-search-input:focus ~ .search-kbd { display: none; }
+.home-search-results {
+  top: calc(100% + 8px);
+  border-radius: 16px;
+  max-height: 420px;
+}
+.home-search-results .global-result { padding: 0.7rem 0.9rem; }
+.home-search-results .global-result strong { font-size: 0.95rem; }
+.home-search-results .global-result span { font-size: 0.78rem; }
+.home-search-results .global-empty { font-size: 0.88rem; padding: 0.8rem; }
+
+@media (max-width: 900px) {
+  #content-inicio.active { min-height: 60vh; }
+  .home-hero { padding: 1.5rem 0 2rem; }
+}
+
 
 
 /* ==========================================================================

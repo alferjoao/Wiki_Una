@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wiki Una – Portal Acadêmico</title>
-  
+
   <!-- Favicon e Ícone -->
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
@@ -12,6 +13,7 @@
   <!-- Estilos do Dashboard Acadêmico uLife Una -->
   <link rel="stylesheet" href="css/dashboard.css">
 </head>
+
 <body>
 
   <!-- ==========================================================================
@@ -36,7 +38,8 @@
       <div class="topbar-right">
         <!-- Campus do aluno: abre o perfil, onde o campus é alterado -->
         <button type="button" class="campus-selector-chip" id="btnCampusChip" title="Alterar campus no seu perfil">
-          <svg class="campus-pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="campus-pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
             <circle cx="12" cy="10" r="3"></circle>
           </svg>
@@ -44,7 +47,8 @@
         </button>
 
         <!-- Trigger do Perfil do Aluno (Clicável para Ver e Editar) -->
-        <button type="button" class="user-menu-trigger" id="btnOpenProfileModal" title="Clique para ver e editar seu perfil acadêmico" aria-label="Abrir Perfil do Estudante">
+        <button type="button" class="user-menu-trigger" id="btnOpenProfileModal"
+          title="Clique para ver e editar seu perfil acadêmico" aria-label="Abrir Perfil do Estudante">
           <span class="user-avatar-circle" id="userAvatarCircle">
             <span id="userAvatarLetter">U</span>
             <img alt="" id="topbarAvatarImg" class="topbar-avatar-img" style="display:none;">
@@ -53,7 +57,10 @@
             <span class="user-trigger-name" id="userTriggerName">Estudante</span>
             <span class="user-trigger-hint">Meu Perfil</span>
           </span>
-          <svg class="user-trigger-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <svg class="user-trigger-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
         </button>
 
         <!-- Botão Sair (Logout) -->
@@ -83,17 +90,9 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input 
-            type="search" 
-            id="inputSemanticSearch" 
-            class="semantic-search-input" 
-            placeholder="Buscar na Wiki Una..."
-            autocomplete="off"
-            role="combobox"
-            aria-expanded="false"
-            aria-controls="globalSearchResults"
-            aria-label="Buscar lugares e passo a passo (atalho: tecla /)"
-          >
+          <input type="search" id="inputSemanticSearch" class="semantic-search-input"
+            placeholder="Buscar na Wiki Una..." autocomplete="off" role="combobox" aria-expanded="false"
+            aria-controls="globalSearchResults" aria-label="Buscar lugares e passo a passo (atalho: tecla /)">
           <kbd class="search-kbd" title="Atalho: aperte / para buscar">/</kbd>
         </div>
         <ul class="global-results" id="globalSearchResults" role="listbox" hidden></ul>
@@ -102,9 +101,20 @@
       <!-- Abas Oficiais Solicitadas pelo Usuário -->
       <nav aria-label="Navegação da Wiki Una">
         <ul class="tabs-nav-list">
+          <!-- 0. Início (página aberta logo após o login) -->
+          <li>
+            <button type="button" class="nav-tab-button active" aria-current="page" data-tab="inicio" id="tabBtnInicio">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span>Início</span>
+            </button>
+          </li>
+
           <!-- 1. Localização -->
           <li>
-            <button type="button" class="nav-tab-button active" aria-current="page" data-tab="localizacao" id="tabBtnLocalizacao">
+            <button type="button" class="nav-tab-button" data-tab="localizacao" id="tabBtnLocalizacao">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
@@ -172,33 +182,69 @@
            SEÇÕES DE CONTEÚDO DAS 5 ABAS
            ====================================================================== -->
 
+      <!-- ABA 0: INÍCIO (boas-vindas + busca grande) -->
+      <section class="tab-content-panel active" id="content-inicio">
+        <div class="home-hero">
+          <img src="assets/logo-icon.png" alt="" class="home-hero-logo">
+          <h1 class="home-welcome">Bem-vindo(a), <span id="homeUserName">Estudante</span>!</h1>
+          <p class="home-subtitle">O que você precisa encontrar hoje na Una?</p>
+
+          <div class="home-search">
+            <div class="home-search-wrapper">
+              <svg class="home-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="homeSearchInput" class="home-search-input" placeholder="Buscar na Wiki Una..."
+                autocomplete="off" role="combobox" aria-expanded="false" aria-controls="homeSearchResults"
+                aria-label="Buscar lugares e passo a passo na Wiki Una">
+              <kbd class="search-kbd home-search-kbd" title="Atalho: aperte / para buscar">/</kbd>
+            </div>
+            <ul class="global-results home-search-results" id="homeSearchResults" role="listbox" hidden></ul>
+          </div>
+        </div>
+      </section>
+
       <!-- ABA 1: LOCALIZAÇÃO -->
-      <section class="tab-content-panel active" id="content-localizacao">
+      <section class="tab-content-panel" id="content-localizacao">
         <div class="section-card">
           <div class="section-header">
             <div class="section-icon-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
             </div>
             <div>
               <h2 class="section-heading-title">Localização no campus</h2>
-              <p class="section-heading-subtitle">Encontre banheiros, auditório, laboratórios, secretaria e mais – com fotos</p>
+              <p class="section-heading-subtitle">Encontre banheiros, auditório, laboratórios, secretaria e mais – com
+                fotos</p>
             </div>
           </div>
 
-          <p class="guia-endereco">📍 <strong>A Una fica no 4º e no 5º andar do Centerminas.</strong> Em cada lugar mostramos em qual andar ele fica. Para o 5º, suba pela escada do hall da CAC.<br>
-            <span>Av. Pastor Anselmo Silvestre, 1495 – Dom Joaquim, Belo Horizonte – MG, CEP 31170-678.</span></p>
+          <p class="guia-endereco">📍 <strong>A Una fica no 4º e no 5º andar do Centerminas.</strong> Em cada lugar
+            mostramos em qual andar ele fica. Para o 5º, suba pela escada do hall da CAC.<br>
+            <span>Av. Pastor Anselmo Silvestre, 1495 – Dom Joaquim, Belo Horizonte – MG, CEP 31170-678.</span>
+          </p>
 
           <div class="guia" data-guia="localizacao">
             <div class="guia-search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="search" placeholder="O que você procura? Ex.: banheiro, laboratório, CAC" aria-label="Buscar lugar no campus" autocomplete="off">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" placeholder="O que você procura? Ex.: banheiro, laboratório, CAC"
+                aria-label="Buscar lugar no campus" autocomplete="off">
               <button type="button" class="guia-clear" hidden aria-label="Limpar busca">✕</button>
               <button type="button" class="ia-chip" aria-live="polite"></button>
             </div>
             <div class="guia-cats" role="toolbar" aria-label="Filtrar por categoria"></div>
             <p class="guia-count" aria-live="polite"></p>
             <div class="guia-columns"></div>
-            <p class="guia-empty" hidden>Nada encontrado. Tente escrever de outro jeito ou escolha uma categoria acima.</p>
+            <p class="guia-empty" hidden>Nada encontrado. Tente escrever de outro jeito ou escolha uma categoria acima.
+            </p>
           </div>
         </div>
       </section>
@@ -208,7 +254,11 @@
         <div class="section-card">
           <div class="section-header">
             <div class="section-icon-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
             </div>
             <div>
               <h2 class="section-heading-title">Ambiente virtual (uLife)</h2>
@@ -218,15 +268,21 @@
 
           <div class="guia" data-guia="ambiente">
             <div class="guia-search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="search" placeholder="O que você quer fazer? Ex.: postar certificado, ver notas" aria-label="Buscar no passo a passo do uLife" autocomplete="off">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" placeholder="O que você quer fazer? Ex.: postar certificado, ver notas"
+                aria-label="Buscar no passo a passo do uLife" autocomplete="off">
               <button type="button" class="guia-clear" hidden aria-label="Limpar busca">✕</button>
               <button type="button" class="ia-chip" aria-live="polite"></button>
             </div>
             <div class="guia-cats" role="toolbar" aria-label="Filtrar por categoria"></div>
             <p class="guia-count" aria-live="polite"></p>
             <div class="guia-columns"></div>
-            <p class="guia-empty" hidden>Nada encontrado. Tente escrever de outro jeito ou escolha uma categoria acima.</p>
+            <p class="guia-empty" hidden>Nada encontrado. Tente escrever de outro jeito ou escolha uma categoria acima.
+            </p>
           </div>
         </div>
       </section>
@@ -236,24 +292,36 @@
         <div class="section-card">
           <div class="section-header">
             <div class="section-icon-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
             </div>
             <div>
               <h2 class="section-heading-title">Calendário Acadêmico 2026</h2>
-              <p class="section-heading-subtitle">Escolha sua modalidade e cidade para ver avaliações, prazos e feriados</p>
+              <p class="section-heading-subtitle">Escolha sua modalidade e cidade para ver avaliações, prazos e feriados
+              </p>
             </div>
           </div>
 
           <!-- Filtros: modalidade + cidade -->
           <div class="cal-filters">
             <div class="cal-segmented" role="radiogroup" aria-label="Modalidade de ensino">
-              <button type="button" role="radio" class="cal-seg-btn" data-mode="presencial" aria-checked="true">Presencial</button>
-              <button type="button" role="radio" class="cal-seg-btn" data-mode="semipresencial" aria-checked="false">Semipresencial</button>
-              <button type="button" role="radio" class="cal-seg-btn" data-mode="ead" aria-checked="false">Online (EAD)</button>
+              <button type="button" role="radio" class="cal-seg-btn" data-mode="presencial"
+                aria-checked="true">Presencial</button>
+              <button type="button" role="radio" class="cal-seg-btn" data-mode="semipresencial"
+                aria-checked="false">Semipresencial</button>
+              <button type="button" role="radio" class="cal-seg-btn" data-mode="ead" aria-checked="false">Online
+                (EAD)</button>
             </div>
             <label class="cal-city" id="calCityWrap">
               <span class="visually-hidden">Cidade</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
               <select id="calCity" aria-label="Cidade"></select>
             </label>
             <a class="cal-pdf-link" id="calPdfLink" href="#" target="_blank" rel="noopener">PDF oficial ↗</a>
@@ -274,14 +342,21 @@
               <div class="cal-weekdays" aria-hidden="true">
                 <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
               </div>
-              <div class="cal-grid" id="calGrid" role="grid" tabindex="0" aria-label="Dias do mês. Use as setas do teclado ou deslize para navegar."></div>
+              <div class="cal-grid" id="calGrid" role="grid" tabindex="0"
+                aria-label="Dias do mês. Use as setas do teclado ou deslize para navegar."></div>
               <div class="cal-legend" aria-label="Filtrar tipos de evento (clique para mostrar ou esconder)">
-                <button type="button" class="cal-filter cat-feriado" data-cat="feriado" aria-pressed="true"><i class="cal-dot"></i>Feriado / recesso</button>
-                <button type="button" class="cal-filter cat-avaliacao" data-cat="avaliacao" aria-pressed="true"><i class="cal-dot"></i>Avaliação</button>
-                <button type="button" class="cal-filter cat-prazo" data-cat="prazo" aria-pressed="true"><i class="cal-dot"></i>Prazo / secretaria</button>
-                <button type="button" class="cal-filter cat-letivo" data-cat="letivo" aria-pressed="true"><i class="cal-dot"></i>Semestre letivo</button>
-                <button type="button" class="cal-filter cat-encontro" data-cat="encontro" aria-pressed="true"><i class="cal-dot"></i>Encontro síncrono</button>
-                <button type="button" class="cal-filter cat-ferias" data-cat="ferias" aria-pressed="true"><i class="cal-dot"></i>Férias</button>
+                <button type="button" class="cal-filter cat-feriado" data-cat="feriado" aria-pressed="true"><i
+                    class="cal-dot"></i>Feriado / recesso</button>
+                <button type="button" class="cal-filter cat-avaliacao" data-cat="avaliacao" aria-pressed="true"><i
+                    class="cal-dot"></i>Avaliação</button>
+                <button type="button" class="cal-filter cat-prazo" data-cat="prazo" aria-pressed="true"><i
+                    class="cal-dot"></i>Prazo / secretaria</button>
+                <button type="button" class="cal-filter cat-letivo" data-cat="letivo" aria-pressed="true"><i
+                    class="cal-dot"></i>Semestre letivo</button>
+                <button type="button" class="cal-filter cat-encontro" data-cat="encontro" aria-pressed="true"><i
+                    class="cal-dot"></i>Encontro síncrono</button>
+                <button type="button" class="cal-filter cat-ferias" data-cat="ferias" aria-pressed="true"><i
+                    class="cal-dot"></i>Férias</button>
               </div>
             </div>
 
@@ -305,31 +380,45 @@
         <div class="section-card">
           <div class="section-header">
             <div class="section-icon-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
             </div>
             <div>
               <h2 class="section-heading-title">Projetos & Extensão Universitária</h2>
-              <p class="section-heading-subtitle">Projetos da disciplina, extensão, inovação, pesquisa, intercâmbio e carreira – o que é e como participar</p>
+              <p class="section-heading-subtitle">Projetos da disciplina, extensão, inovação, pesquisa, intercâmbio e
+                carreira – o que é e como participar</p>
             </div>
           </div>
 
-          <p class="guia-endereco">🧭 <strong>Cada card mostra:</strong> ⏱️ o que você ganha · 👥 quem pode participar · 🗓️ quando abre a inscrição.<br>
-            <span>A maioria abre inscrição uma vez por semestre. Informações do uLife e do site una.br, conferidas em 24/11/2026.</span></p>
+          <p class="guia-endereco">🧭 <strong>Cada card mostra:</strong> ⏱️ o que você ganha · 👥 quem pode participar ·
+            🗓️ quando abre a inscrição.<br>
+            <span>A maioria abre inscrição uma vez por semestre. Informações do uLife e do site una.br, conferidas em
+              24/11/2026.</span>
+          </p>
 
           <!-- Ferramentas: inscrições, horas de extensão e jornada (js/projetos.js) -->
           <div class="proj-tools" id="projTools"></div>
 
           <div class="guia" data-guia="projetos" data-layout="cards">
             <div class="guia-search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="search" placeholder="O que você procura? Ex.: horas de extensão, startup, A3" aria-label="Buscar projetos" autocomplete="off">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" placeholder="O que você procura? Ex.: horas de extensão, startup, A3"
+                aria-label="Buscar projetos" autocomplete="off">
               <button type="button" class="guia-clear" hidden aria-label="Limpar busca">✕</button>
               <button type="button" class="ia-chip" aria-live="polite"></button>
             </div>
             <div class="guia-cats" role="toolbar" aria-label="Filtrar por categoria"></div>
             <p class="guia-count" aria-live="polite"></p>
             <div class="guia-columns"></div>
-            <p class="guia-empty" hidden>Nada encontrado. Tente escrever de outro jeito ou escolha uma categoria acima.</p>
+            <p class="guia-empty" hidden>Nada encontrado. Tente escrever de outro jeito ou escolha uma categoria acima.
+            </p>
           </div>
         </div>
       </section>
@@ -339,7 +428,11 @@
         <div class="section-card">
           <div class="section-header">
             <div class="section-icon-badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
             </div>
             <div>
               <h2 class="section-heading-title">Ajuda</h2>
@@ -349,19 +442,29 @@
 
           <h3 class="ajuda-titulo">Precisa de atendimento?</h3>
           <div class="ajuda-links">
-            <a class="ajuda-link" href="#localizacao/secretaria"><span aria-hidden="true">🗂️</span><span><strong>Secretaria e Coordenação</strong><small>Documentos, matrícula e coordenador</small></span></a>
-            <a class="ajuda-link" href="#localizacao/cac"><span aria-hidden="true">🙋</span><span><strong>CAC</strong><small>Para quem quer entrar na Una</small></span></a>
-            <a class="ajuda-link" href="#localizacao/napi"><span aria-hidden="true">💜</span><span><strong>NAPI</strong><small>Apoio psicopedagógico e inclusão</small></span></a>
-            <a class="ajuda-link" href="#ambiente/esqueci-senha"><span aria-hidden="true">🔑</span><span><strong>Esqueci minha senha</strong><small>Recuperar o acesso ao uLife</small></span></a>
+            <a class="ajuda-link" href="#localizacao/secretaria"><span
+                aria-hidden="true">🗂️</span><span><strong>Secretaria e Coordenação</strong><small>Documentos, matrícula
+                  e coordenador</small></span></a>
+            <a class="ajuda-link" href="#localizacao/cac"><span
+                aria-hidden="true">🙋</span><span><strong>CAC</strong><small>Para quem quer entrar na
+                  Una</small></span></a>
+            <a class="ajuda-link" href="#localizacao/napi"><span
+                aria-hidden="true">💜</span><span><strong>NAPI</strong><small>Apoio psicopedagógico e
+                  inclusão</small></span></a>
+            <a class="ajuda-link" href="#ambiente/esqueci-senha"><span aria-hidden="true">🔑</span><span><strong>Esqueci
+                  minha senha</strong><small>Recuperar o acesso ao uLife</small></span></a>
           </div>
 
           <h3 class="ajuda-titulo">Dicas para usar a Wiki Una</h3>
           <ul class="ajuda-dicas">
-            <li><span aria-hidden="true">🔎</span> Escreva do seu jeito na busca: “perdi a prova”, “preciso ir ao banheiro”.</li>
-            <li><span aria-hidden="true">📍</span> Procure o mais perto de você: “banheiro perto da biblioteca”, “banheiro no 5º andar”.</li>
+            <li><span aria-hidden="true">🔎</span> Escreva do seu jeito na busca: “perdi a prova”, “preciso ir ao
+              banheiro”.</li>
+            <li><span aria-hidden="true">📍</span> Procure o mais perto de você: “banheiro perto da biblioteca”,
+              “banheiro no 5º andar”.</li>
             <li><kbd>/</kbd> Aperte a barra no teclado para buscar de qualquer lugar.</li>
             <li><span aria-hidden="true">🖼️</span> Toque em qualquer foto para ver de perto.</li>
-            <li><span aria-hidden="true">🔗</span> Use “Compartilhar” para mandar um lugar ou passo a passo para um colega.</li>
+            <li><span aria-hidden="true">🔗</span> Use “Compartilhar” para mandar um lugar ou passo a passo para um
+              colega.</li>
             <li><kbd>Esc</kbd> Fecha janelas e fotos. No calendário, as setas trocam o dia.</li>
           </ul>
         </div>
@@ -373,9 +476,10 @@
   <!-- ==========================================================================
        MODAL DE PERFIL DO ALUNO (Editar Foto e Dados Pessoais / Acadêmicos)
        ========================================================================== -->
-  <div class="profile-modal-overlay" id="profileModalOverlay" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+  <div class="profile-modal-overlay" id="profileModalOverlay" role="dialog" aria-modal="true"
+    aria-labelledby="profileModalTitle">
     <div class="profile-modal-card">
-      
+
       <!-- Cabeçalho do Modal -->
       <div class="profile-modal-header">
         <div class="profile-header-title-box">
@@ -400,7 +504,7 @@
 
       <!-- Formulário de Edição do Perfil -->
       <form id="profileEditForm" class="profile-modal-body" novalidate>
-        
+
         <!-- Seção de Edição da Foto de Perfil -->
         <div class="profile-avatar-section">
           <div class="avatar-edit-container">
@@ -425,23 +529,26 @@
 
         <!-- Campos de Dados Pessoais e Acadêmicos -->
         <div class="profile-fields-grid">
-          
+
           <!-- Nome Completo -->
           <div class="profile-field-group">
             <label for="editProfileName" class="profile-field-label">Nome Completo *</label>
-            <input type="text" id="editProfileName" class="profile-field-input" placeholder="Seu nome completo" required>
+            <input type="text" id="editProfileName" class="profile-field-input" placeholder="Seu nome completo"
+              required>
           </div>
 
           <!-- E-mail Institucional -->
           <div class="profile-field-group">
             <label for="editProfileEmail" class="profile-field-label">E-mail Institucional</label>
-            <input type="email" id="editProfileEmail" class="profile-field-input" placeholder="seu.nome@ulife.com.br" readonly title="E-mail autenticado com domínio @ulife.com.br">
+            <input type="email" id="editProfileEmail" class="profile-field-input" placeholder="seu.nome@ulife.com.br"
+              readonly title="E-mail autenticado com domínio @ulife.com.br">
           </div>
 
           <!-- Curso de Graduação -->
           <div class="profile-field-group">
             <label for="editProfileCourse" class="profile-field-label">Curso de Graduação</label>
-            <input type="text" id="editProfileCourse" class="profile-field-input" placeholder="Ex: Ciência da Computação">
+            <input type="text" id="editProfileCourse" class="profile-field-input"
+              placeholder="Ex: Ciência da Computação">
           </div>
 
           <!-- Matrícula / RA -->
@@ -473,7 +580,8 @@
           <!-- Mini Biografia -->
           <div class="profile-field-group full-width">
             <label for="editProfileBio" class="profile-field-label">Biografia / Interesses Acadêmicos</label>
-            <textarea id="editProfileBio" class="profile-field-textarea" rows="3" placeholder="Compartilhe seus interesses acadêmicos, áreas de estudo ou projetos na Wiki Una..."></textarea>
+            <textarea id="editProfileBio" class="profile-field-textarea" rows="3"
+              placeholder="Compartilhe seus interesses acadêmicos, áreas de estudo ou projetos na Wiki Una..."></textarea>
           </div>
         </div>
 
@@ -612,6 +720,8 @@
 
         // Nome na saudação e no botão de perfil
         if (userTriggerName) userTriggerName.textContent = firstName;
+        const homeUserName = document.getElementById('homeUserName');
+        if (homeUserName) homeUserName.textContent = firstName;
 
         // Foto ou Iniciais no Topbar
         if (currentUser.avatar) {
@@ -855,7 +965,7 @@
       // Abre a aba que vier no link (ex.: dashboard.html#calendario)
       const hashTab = location.hash.slice(1).split('/')[0];
       if (document.getElementById(`content-${hashTab}`)) activateTab(hashTab);
-      else history.replaceState(null, '', '#localizacao');
+      else history.replaceState(null, '', '#inicio');
 
       tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -881,4 +991,5 @@
   <script src="js/guias.js"></script>
   <script src="js/calendario.js"></script>
 </body>
+
 </html>
